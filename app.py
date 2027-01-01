@@ -120,8 +120,7 @@ st.set_page_config(
 
 @st.cache_resource
 def load_project():
-
-    folder = "customer_support_project"
+    folder = os.path.dirname(os.path.abspath(__file__))
 
     svm_model = joblib.load(f"{folder}/calibrated_svm.pkl")
     tfidf = joblib.load(f"{folder}/tfidf_vectorizer.pkl")
